@@ -1,7 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from database import engine, SessionLocal, Base
 from models import Student
 from schemas import StudentSchema
+
 
 app = FastAPI()
 
@@ -312,12 +313,12 @@ def delete_student(student_id: int):
 
 
 
-@app.get("/students/sort/name_desc")
-def sort_by_name():
-    session = SessionLocal()
-    students = session.query(Student).order_by(Student.name.desc()).all()
-    session.close()
-    return students
+# @app.get("/students/sort/name_desc")
+# def sort_by_name():
+#     session = SessionLocal()
+#     students = session.query(Student).order_by(Student.name.desc()).all()
+#     session.close()
+#     return students
 
 
 # http://127.0.0.1:8000/students/sort/name_desc
@@ -345,5 +346,42 @@ def sort_by_name():
 #         "course": "full stack",
 #         "name": "anjali",
 #         "age": 24
+#     }
+# ]
+
+
+
+
+
+# pip install python-multipart
+@app.get("/students/search/course_list")
+def student_in_cousre(courses:list = Query(...)):
+    session = SessionLocal()
+    students = session.query(Student).filter(Student.course.in_(courses)).all()
+    session.close()
+    return students
+
+
+# http://127.0.0.1:8000/students/search/course_list?courses=java%20full%20stack&courses=python%20full%20stack&courses=full%20stack
+
+
+# [
+#     {
+#         "name": "kanak",
+#         "age": 22,
+#         "course": "java full stack",
+#         "id": 101
+#     },
+#     {
+#         "name": "bhavna",
+#         "age": 25,
+#         "course": "python full stack",
+#         "id": 102
+#     },
+#     {
+#         "name": "anjali",
+#         "age": 24,
+#         "course": "full stack",
+#         "id": 103
 #     }
 # ]
