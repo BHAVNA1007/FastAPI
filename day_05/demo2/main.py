@@ -432,6 +432,8 @@ def search_students(
     }
 
     #age between two values
+    if age is not None:
+        query = query.filter(operaters[operater]())
 
     if age1 is not None and age2 is not None:
 
