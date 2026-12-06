@@ -2,6 +2,7 @@ from fastapi import FastAPI, Query
 from database import engine, SessionLocal, Base
 from models import Student
 from schemas import StudentSchema
+from sqlalchemy import or_
 
 
 app = FastAPI()
@@ -27,20 +28,24 @@ def add_student(student: StudentSchema):
 
 
 
-@app.get("/students")
-def get_all_students():
-    session = SessionLocal()
-    students = session.query(Student).all()
-    session.close()
-    return students
+# @app.get("/students")
+# def get_all_students():
+#     session = SessionLocal()
+#     students = session.query(Student).all()
+#     session.close()
+#     return students
 
 
-@app.get("/students/{student_id}")
-def get_student(student_id : int):
-    session = SessionLocal()
-    student = session.query(Student).filter(Student.id == student_id).first()
-    session.close()
-    return student
+
+
+# @app.get("/students/{student_id}")
+# def get_student(student_id : int):
+#     session = SessionLocal()
+#     student = session.query(Student).filter(Student.id == student_id).first()
+#     session.close()
+#     return student
+
+
 
 
 @app.put("/students/{student_id}")
@@ -59,6 +64,8 @@ def update_student(student_id : int, student: StudentSchema):
         "name": existing_student.name
 
     }
+
+
 
 
 @app.delete("/students/{student_id}")
@@ -354,12 +361,12 @@ def delete_student(student_id: int):
 
 
 # pip install python-multipart
-@app.get("/students/search/course_list")
-def student_in_cousre(courses:list = Query(...)):
-    session = SessionLocal()
-    students = session.query(Student).filter(Student.course.in_(courses)).all()
-    session.close()
-    return students
+# @app.get("/students/search/course_list")
+# def student_in_cousre(courses:list = Query(...)):
+#     session = SessionLocal()
+#     students = session.query(Student).filter(Student.course.in_(courses)).all()
+#     session.close()
+#     return students
 
 
 # http://127.0.0.1:8000/students/search/course_list?courses=java%20full%20stack&courses=python%20full%20stack&courses=full%20stack
@@ -385,3 +392,83 @@ def student_in_cousre(courses:list = Query(...)):
 #         "id": 103
 #     }
 # ]
+
+
+
+
+
+
+@app.get("/students/search")
+def search_students(
+
+    age:int | None = None,
+    operater: str = 'eq',
+
+    age1: int | None = None,
+    age2: int | None = None,
+
+    course: str | None = None,
+    exact_course: str | None = None,
+
+
+    course1: str | None = None,
+    course2: str | None = None,
+
+    courses: list[str] | None = Query(default = None),
+    exclude_courses: list[str] | None = Query(default=None)
+):
+
+    session = SessionLocal()
+    query = session.query(Student)
+
+    # operation for age
+
+    operaters = {
+        "eq": lambda: Student.age == age,
+        "gt": lambda: Student.age > age,
+        "lt": lambda: Student.age < age,
+        "gte": lambda: Student.age >= age,
+        "lte": lambda: Student.age <= age
+    }
+
+    #age between two values
+
+    if age1 is not None and age2 is not None:
+
+        query = query.filter(
+            Student.age.between(age1, age2)
+        )
+
+    #Cousrse search exact     
+    if exact_course is not None:
+        query = query.filter(Student.course == exact_course)
+
+    # Partial course search
+    if course is not None:
+        query = query.filter(Student.course.like(f"%{course}%"))   
+
+
+    # Course is java full stack or full stack
+    if course1 is not None and course2 is not None:
+        query = query.filter(
+            or_(
+                Student.course == course1,
+                Student.course == course2
+            )
+        )     
+
+
+    # students belonging to any course in a list
+    if courses:
+        query = query.filter(Student.course.in_(courses))
+
+
+    # Students not enrolled in given courses
+    if exclude_courses:
+        query = query.filter(
+            Student.course.notin_(exclude_courses)
+        )        
+
+    students = query.all()    
+    session.close()
+    return students
