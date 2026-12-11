@@ -4,7 +4,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from database import Base
 
 
-class Student(Base):
+class Employee(Base):
 
     __tablename__ = "employee"
     emp_id: Mapped[int] = mapped_column(Integer, primary_key=True)
