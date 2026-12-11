@@ -1,1 +1,8 @@
-/*.env
+# Environment variables
+.env
+*.env
+
+# Python cache (all folders)
+__pycache__/
+**/__pycache__/
+*.py[cod]
