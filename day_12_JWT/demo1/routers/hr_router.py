@@ -1,10 +1,8 @@
 from fastapi import APIRouter, Depends
-
 from createauth import role_required
 from models import User
 
 router = APIRouter(prefix="/hr")
-
 
 # HR Dashboard
 @router.get("/dashboard")

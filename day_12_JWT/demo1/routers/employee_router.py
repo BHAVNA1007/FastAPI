@@ -6,6 +6,8 @@ from models import User
 router = APIRouter(prefix="/employee")
 
 
+
+
 # Employee Dashboard
 @router.get("/dashboard")
 def employee_dashboard(
@@ -18,6 +20,9 @@ def employee_dashboard(
     }
 
 
+
+
+
 # View Own Profile
 @router.get("/profile")
 def employee_profile(
@@ -28,6 +33,8 @@ def employee_profile(
         "username": current_user.username,
         "role": current_user.role
     }
+
+
 
 
 # View Employee Details
