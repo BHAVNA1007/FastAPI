@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 from createauth import role_required
 from models import User
 
+
 router = APIRouter(prefix="/hr")
 
 # HR Dashboard
@@ -26,7 +27,6 @@ def manage_employees(
         "username": current_user.username,
         "role": current_user.role
     }
-
 
 # View Employee Records
 @router.get("/employee-records")

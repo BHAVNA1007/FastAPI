@@ -1,17 +1,15 @@
 from fastapi import APIRouter, Depends, HTTPException
-
 from sqlalchemy.orm import Session
-
 from database import get_db
 from models import User
 from schemas import LoginRequest
 from createauth import create_access_token
 
+
 router = APIRouter(
     prefix="/auth",
     tags=["Authentication"]
 )
-
 @router.post("/login")
 def login(
     request: LoginRequest,
