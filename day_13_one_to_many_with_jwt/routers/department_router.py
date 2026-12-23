@@ -8,7 +8,7 @@ from schemas.department_schema import DepartmentCreate, DepartmentUpdate
 
 router = APIRouter(
     prefix="/departments",
-    tags=["Departments"]
+    # tags=["Departments"]
 )
 
 

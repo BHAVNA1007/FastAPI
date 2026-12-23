@@ -8,7 +8,7 @@ from schemas.employee_schema import EmployeeCreate, EmployeeUpdate
 
 router = APIRouter(
     prefix="/employees",
-    tags=["Employees"]
+    # tags=["Employees"]
 )
 
 
