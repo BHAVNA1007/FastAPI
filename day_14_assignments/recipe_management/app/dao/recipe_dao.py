@@ -4,7 +4,7 @@ from app.models.recipe import Recipe
 
 
 class RecipeDAO:
-    def __init(self, db: Session):
+    def __init__(self, db: Session):
         self.db = db
 
     def save(self, recipe: Recipe) -> Recipe:

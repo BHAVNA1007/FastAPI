@@ -24,15 +24,16 @@ class RecipeResponse(BaseModel):
     createdBy: str
 
 
+   # app/schemas/recipe.py
     @classmethod
-    def from_orm_model(cls, obj: object)-> "RecipeResponse":
+    def from_orm_model(cls, obj: object) -> "RecipeResponse":
         return cls(
-            id= obj.id,
-            name= obj.name,
-            cuisine= obj.cuisine,
-            difficulty = obj.difficulty,
-            prepTime = obj.prepTime,
-            vegetarian = obj.vegetarian,
-            rating = obj.rating,
-            createdBy = obj.created_by,
+            id=obj.id,
+            name=obj.name,
+            cuisine=obj.cuisine,
+            difficulty=obj.difficulty,
+            prepTime=obj.prep_time,
+            vegetarian=obj.vegetarian,
+            rating=obj.rating,
+            createdBy=obj.created_by,
         )

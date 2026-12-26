@@ -10,7 +10,7 @@ load_dotenv()
 
 
 
-DATABASE_URL = "url"
+DATABASE_URL = "URL"
 
 # Create Engine
     
