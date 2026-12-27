@@ -10,7 +10,7 @@ load_dotenv()
 
 
 
-DATABASE_URL = "URL"
+DATABASE_URL = DATABASE_URL = "mysql+pymysql://root:Alchemy%40123sql@localhost:3306/employee_management1"
 
 # Create Engine
     
