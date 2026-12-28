@@ -1,0 +1,301 @@
+PROJECT: HOSPITAL PATIENT–APPOINTMENT MANAGEMENT SYSTEM
+Total Marks: 10
+Duration: 2 Hours
+
+TECHNOLOGIES:
+- FastAPI
+- Python
+- SQLAlchemy
+- Pydantic
+- MySQL
+
+--------------------------------------------------
+1. PROBLEM STATEMENT
+--------------------------------------------------
+
+Develop a REST API using FastAPI, SQLAlchemy, Pydantic and MySQL to manage hospital patients and their appointments.
+
+A hospital maintains patient information. Each patient can book multiple appointments, but every appointment belongs to only one patient.
+
+The application should support:
+1. Registering new patients.
+2. Displaying all patients.
+3. Searching patients by name.
+4. Booking appointments for patients.
+5. Displaying all appointments.
+6. Filtering appointments.
+7. Retrieving patient details along with their appointments.
+
+--------------------------------------------------
+2. DATABASE DESIGN
+--------------------------------------------------
+
+ENTITY 1: PATIENT
+
+Table Name: patients
+
+Fields:
+
+1. patient_id       - Integer, Primary Key
+2. name             - String, Required
+3. email            - String, Unique
+4. phone            - String, Required
+5. age              - Integer, Required
+6. gender           - String, Required
+
+
+ENTITY 2: APPOINTMENT
+
+Table Name: appointments
+
+Fields:
+
+1. appointment_id   - Integer, Primary Key
+2. appointment_date - Date, Required
+3. doctor_name      - String, Required
+4. reason           - String, Required
+5. status           - String, Default: Scheduled
+6. patient_id       - Integer, Foreign Key
+
+RELATIONSHIP:
+
+One Patient can have Multiple Appointments.
+
+One-to-Many Relationship:
+Patient (1) ---------------- (Many) Appointments
+
+--------------------------------------------------
+3. PYDANTIC SCHEMAS
+--------------------------------------------------
+
+Create only Create and Response schemas.
+Do not create Update schemas.
+
+A. PatientCreate
+
+Fields:
+- name: Required, minimum 3 characters.
+- email: Must be a valid email address.
+- phone: Required.
+- age: Must be greater than 0.
+- gender: Required.
+
+B. PatientResponse
+
+Fields:
+- patient_id
+- name
+- email
+- phone
+- age
+- gender
+
+C. AppointmentCreate
+
+Fields:
+- appointment_date: Required.
+- doctor_name: Required.
+- reason: Required.
+- status: Optional, default value "Scheduled".
+
+D. AppointmentResponse
+
+Fields:
+- appointment_id
+- appointment_date
+- doctor_name
+- reason
+- status
+- patient_id
+
+E. PatientWithAppointmentsResponse
+
+Fields:
+- patient_id
+- name
+- email
+- phone
+- age
+- gender
+- appointments: List of AppointmentResponse
+
+--------------------------------------------------
+4. API ENDPOINTS TO DEVELOP
+--------------------------------------------------
+
+A. PATIENT APIs
+
+1. Register New Patient
+
+Method: POST
+
+Endpoint:
+POST /patients
+
+Description:
+Register a new patient in the hospital database.
+
+Requirements:
+- Accept patient details using PatientCreate.
+- Validate email and age.
+- Check whether the email already exists.
+- Return the newly registered patient using PatientResponse.
+
+
+2. Get All Patients
+
+Method: GET
+
+Endpoint:
+GET /patients
+
+Description:
+Retrieve all registered patients.
+
+Requirements:
+- Fetch all patient records from the database.
+- Return data using PatientResponse.
+
+Example:
+GET /patients?name=Ajay
+
+
+3. Get Patient by ID
+
+Method: GET
+
+Endpoint:
+GET /patients/{patient_id}
+
+Description:
+Retrieve a particular patient along with all associated appointments.
+
+Requirements:
+- Accept patient_id as a path parameter.
+- Check whether the patient exists.
+- Fetch all appointments associated with that patient.
+- Return patient details with nested appointment information using PatientWithAppointmentsResponse.
+
+
+B. APPOINTMENT APIs
+
+4. Book Appointment
+
+Method: POST
+
+Endpoint:
+POST /patients/{patient_id}/appointments
+
+Description:
+Book a new appointment for an existing patient.
+
+Requirements:
+- Accept patient_id through the path parameter.
+- Accept appointment details using AppointmentCreate.
+- Check whether the patient exists.
+- Save the appointment with the corresponding patient_id.
+- Return the created appointment using AppointmentResponse.
+
+
+5. Get All Appointments
+
+Method: GET
+
+Endpoint:
+GET /appointments
+
+Description:
+Retrieve all appointments from the hospital database.
+
+Requirements:
+- Fetch all appointment records.
+- Return data using AppointmentResponse.
+- Support the following optional filters:
+
+  a. Search by doctor name.
+  b. Filter by appointment status.
+  c. Filter by patient_id.
+  d. Filter by appointment date.
+
+Example:
+GET /appointments?doctor_name=Dr. Sharma
+
+Example:
+GET /appointments?status=Scheduled
+
+Example:
+GET /appointments?patient_id=1
+
+Example:
+GET /appointments?doctor_name=Dr. Sharma&status=Scheduled
+
+
+--------------------------------------------------
+5. EXCEPTION HANDLING
+--------------------------------------------------
+
+Implement appropriate HTTP exceptions for the following situations:
+
+1. Patient not found:
+   Status Code: 404
+
+2. Appointment not found, wherever an appointment lookup is performed:
+   Status Code: 404
+
+3. Duplicate patient email:
+   Status Code: 409
+
+4. Booking an appointment for a non-existing patient:
+   Status Code: 404
+
+5. Invalid input data:
+   Status Code: 422
+
+Return meaningful JSON error messages.
+
+Example:
+
+{
+    "detail": "Patient not found"
+}
+
+--------------------------------------------------
+
+
+--------------------------------------------------
+7. EVALUATION CRITERIA
+--------------------------------------------------
+
+1. Database Connection and SQLAlchemy Models: 2 Marks
+
+2. Pydantic Create and Response Schemas: 1.5 Marks
+
+3. Patient APIs : 2 Marks
+
+4. Appointment APIs: 2 Marks
+
+5. One-to-Many Relationship and Nested Response: 1 Mark
+6. Search, Filtering:.5 marks
+7. exception handling:1 marks
+
+TOTAL: 10 MARKS
+
+
+--------------------------------------------------
+8. TIME ALLOCATION
+--------------------------------------------------
+TOTAL: 120 MINUTES
+
+
+--------------------------------------------------
+9. GENERAL INSTRUCTIONS
+--------------------------------------------------
+
+1. Use FastAPI, SQLAlchemy, Pydantic and MySQL.
+2. Create separate routers for Patient and Appointment.
+3. Use SQLAlchemy ORM relationships.
+4. Do not use hardcoded data.
+5. Use get_db() for database session management.
+6. Use appropriate response schemas for API responses.
+7. Test all APIs using Swagger UI.
+8.
